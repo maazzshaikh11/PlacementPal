@@ -18,7 +18,7 @@ SET search_path = public
 AS $$
 BEGIN
   -- Check if current user is TPO admin
-  IF auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com' THEN
+  IF auth.jwt() ->> 'email' = 'admin@example.com' THEN
     RETURN QUERY
     SELECT 
       u.id::TEXT as user_id,

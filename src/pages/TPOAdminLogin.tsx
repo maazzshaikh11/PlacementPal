@@ -44,7 +44,7 @@ const TPOAdminLogin = () => {
       // Get current user
       const { data: { user } } = await supabase.auth.getUser();
       
-      if (user && email === 'muazshaikh7861@gmail.com') {
+      if (user && email === 'ADMIN_EMAIL_PLACEHOLDER') {
         console.log('TPO admin user logged in:', user.id, user.email);
         
         // Check if user has TPO role, if not assign it

@@ -12,8 +12,8 @@ const gmailConfig = {
   port: 587,
   secure: false,
   auth: {
-    user: 'muazshaikh7861@gmail.com', // Replace with your Gmail
-    pass: 'zizl cdoc olfn tevw'     // Replace with your Gmail app password
+    user: Deno.env.get('EMAIL_USER'),
+    pass: Deno.env.get('EMAIL_PASS')
   }
 }
 
@@ -68,8 +68,8 @@ serve(async (req) => {
 
     // Initialize Supabase client with service role key
     const supabaseClient = createClient(
-      'https://eqydeitsqzvpuucbfsyu.supabase.co',
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9c.eyJpc3MiOiJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9c.eyJhdXRtZXI6IjoidZXI6IjoiZXN0cGFyZXRlLWRtZXRtLWVtZSIsInRlcCIsInR5cCI6IkpXVCJ9c', // Complete service role key
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
       {
         global: {
           headers: { Authorization: req.headers.get('Authorization')! },
@@ -85,6 +85,10 @@ serve(async (req) => {
         { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
     }
+
+    // Special case for TPO admin email
+    const { data: { user } } = await supabaseClient.auth.getUser(authHeader.replace('Bearer ', ''))
+    const isTPOAdmin = user?.email === Deno.env.get('ADMIN_EMAIL');
 
     // Initialize Gmail SMTP client
     const smtpClient = new SimpleSMTPClient(gmailConfig)

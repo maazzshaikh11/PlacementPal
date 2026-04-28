@@ -27,7 +27,11 @@ serve(async (req: Request) => {
     }
 
     const topics = trackTopics[track] || 'General technical concepts';
-    const GEMINI_API_KEY = "REDACTED_GEMINI_API_KEY"; // Hardcoded as provided
+    const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY');
+    
+    if (!GEMINI_API_KEY) {
+      throw new Error("GEMINI_API_KEY is not configured");
+    }
     
     // We want a mix of MCQ and practical/coding questions
     const mcqCount = Math.ceil(numQuestions * 0.6); // 60% MCQ

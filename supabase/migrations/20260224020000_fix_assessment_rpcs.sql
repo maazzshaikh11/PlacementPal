@@ -19,7 +19,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $fn$
 BEGIN
-  IF auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com' THEN
+  IF auth.jwt() ->> 'email' = 'admin@example.com' THEN
     RETURN QUERY
     SELECT
       ar.id::TEXT                                              AS id,
@@ -61,7 +61,7 @@ SECURITY DEFINER
 SET search_path = public
 AS $fn$
 BEGIN
-  IF auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com' THEN
+  IF auth.jwt() ->> 'email' = 'admin@example.com' THEN
     RETURN QUERY
     SELECT
       ar.track::TEXT                                               AS track,

@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
     const { data: roleData } = await userClient.rpc('get_user_role', { _user_id: user.id });
     
     // Special case for TPO admin email
-    const isTPOAdmin = user.email === 'muazshaikh7861@gmail.com';
+    const isTPOAdmin = user.email === 'ADMIN_EMAIL_PLACEHOLDER';
     
     if (roleData !== 'tpo' && !isTPOAdmin) {
       return new Response(JSON.stringify({ error: 'Forbidden: TPO access only' }), {

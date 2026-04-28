@@ -9,13 +9,13 @@ DROP POLICY IF EXISTS "Service role manages roles" ON user_roles;
 CREATE POLICY "Users can view own role" ON user_roles
   FOR SELECT USING (
     auth.uid() = user_id OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 CREATE POLICY "Service role manages roles" ON user_roles
   FOR ALL USING (
     auth.role() = 'service_role' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 -- Also allow TPO admin to access auth.users for user management
@@ -36,7 +36,7 @@ SET search_path = public
 AS $$
 BEGIN
   -- Check if current user is TPO admin
-  IF auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com' THEN
+  IF auth.jwt() ->> 'email' = 'admin@example.com' THEN
     RETURN QUERY
     SELECT 
       u.id as user_id,

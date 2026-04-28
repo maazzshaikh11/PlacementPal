@@ -19,14 +19,14 @@ const upload = multer({
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'muazshaikh7861@gmail.com',
-    pass: 'zizl cdoc olfn tevw' // App password
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS // App password
   }
 });
 
 // Supabase client with service role key
 const supabase = createClient(
-  'https://eqydeitsqzvpuucbfsyu.supabase.co',
+  process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY,
   {
     auth: {
@@ -111,7 +111,7 @@ const sendEmail = async (student, type) => {
 
   try {
     await transporter.sendMail({
-      from: 'muazshaikh7861@gmail.com',
+      from: process.env.EMAIL_USER,
       to: student.email,
       subject: emailContent.subject,
       html: emailContent.html

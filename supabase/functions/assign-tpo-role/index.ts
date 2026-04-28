@@ -23,7 +23,7 @@ serve(async (req: Request) => {
     
     if (userError) throw userError
 
-    const adminUser = users.find((user: any) => user.email === 'muazshaikh7861@gmail.com')
+    const adminUser = users.find((user: any) => user.email === 'ADMIN_EMAIL_PLACEHOLDER')
     
     if (!adminUser) {
       return new Response(

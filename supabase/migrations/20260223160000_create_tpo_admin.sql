@@ -15,7 +15,7 @@ BEGIN
   -- Get the user ID for the admin email
   SELECT id INTO admin_user_id 
   FROM auth.users 
-  WHERE email = 'muazshaikh7861@gmail.com';
+  WHERE email = 'admin@example.com';
   
   -- Only proceed if user exists
   IF admin_user_id IS NOT NULL THEN

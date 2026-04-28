@@ -13,7 +13,7 @@ const Navbar = () => {
   console.log('Navbar - Current role:', role, 'Username:', username, 'IsLoggedIn:', isLoggedIn, 'User email:', user?.email);
   
   // Fallback: Check if user is TPO admin via email
-  const isTPOAdmin = role === 'tpo' || user?.email === 'muazshaikh7861@gmail.com';
+  const isTPOAdmin = role === 'tpo' || user?.email === (import.meta.env.VITE_ADMIN_EMAIL || 'admin@example.com') || user?.email === (import.meta.env.VITE_ADMIN_EMAIL_2 || 'admin2@example.com');
   const effectiveRole = isTPOAdmin ? 'tpo' : role;
 
   const handleLogout = async () => {

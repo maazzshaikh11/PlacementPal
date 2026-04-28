@@ -3,7 +3,7 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = 'https://eqydeitsqzvpuucbfsyu.supabase.co';
+const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceKey = 'YOUR_SERVICE_ROLE_KEY'; // Get from Supabase dashboard
 
 const supabase = createClient(supabaseUrl, supabaseServiceKey);

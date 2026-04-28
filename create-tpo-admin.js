@@ -4,7 +4,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 // You need to get these from your Supabase project settings
-const supabaseUrl = 'https://eqydeitsqzvpuucbfsyu.supabase.co';
+const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY; // Get from Supabase Dashboard > Settings > API
 
 const supabase = createClient(supabaseUrl, supabaseServiceKey, {
@@ -20,7 +20,7 @@ async function createTPOAdmin() {
 
     // Step 1: Create the user in auth
     const { data: authData, error: authError } = await supabase.auth.admin.createUser({
-      email: 'muazshaikh7861@gmail.com',
+      email: process.env.EMAIL_USER,
       password: 'tpoadmin',
       email_confirm: true,
       user_metadata: {
@@ -52,7 +52,7 @@ async function createTPOAdmin() {
     console.log('✅ TPO role assigned successfully!');
     console.log('\n🎉 TPO Admin Setup Complete!');
     console.log('Login Credentials:');
-    console.log('📧 Email: muazshaikh7861@gmail.com');
+    console.log('📧 Email: process.env.EMAIL_USER');
     console.log('🔑 Password: tpoadmin');
     console.log('🌐 Login URL: http://localhost:5173/tpo-admin-login');
 

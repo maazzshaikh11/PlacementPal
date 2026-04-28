@@ -9,14 +9,14 @@ app.use(express.json());
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'muazshaikh7861@gmail.com',
-    pass: 'zizl cdoc olfn tevw' // App password
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS // App password
   }
 });
 
 // Supabase client
 const supabase = createClient(
-  'https://eqydeitsqzvpuucbfsyu.supabase.co',
+  process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
@@ -112,7 +112,7 @@ app.post('/api/send-emails', async (req, res) => {
         
         // Send REAL email using nodemailer
         await transporter.sendMail({
-          from: 'muazshaikh7861@gmail.com',
+          from: process.env.EMAIL_USER,
           to: student.email,
           subject: emailContent.subject,
           html: emailContent.html

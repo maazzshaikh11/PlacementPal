@@ -13,7 +13,7 @@ AS $$
   -- First check if this is the TPO admin email
   SELECT CASE 
     WHEN _user_id IN (
-      SELECT id FROM auth.users WHERE email = 'muazshaikh7861@gmail.com'
+      SELECT id FROM auth.users WHERE email = 'admin@example.com'
     ) THEN 'tpo'
     ELSE (
       SELECT role::text FROM public.user_roles

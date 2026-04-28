@@ -11,7 +11,7 @@ const gmailConfig = {
   port: 587,
   secure: false,
   auth: {
-    user: 'muazshaikh7861@gmail.com',
+    user: 'ADMIN_EMAIL_PLACEHOLDER',
     pass: 'zizl cdoc olfn tevw'
   }
 }

@@ -11,25 +11,25 @@ DROP POLICY IF EXISTS "Admins can delete placement registrations" ON placement_r
 CREATE POLICY "Admins can view all placement registrations" ON placement_registrations
   FOR SELECT USING (
     auth.jwt() ->> 'role' = 'ADMIN' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 CREATE POLICY "Admins can insert placement registrations" ON placement_registrations
   FOR INSERT WITH CHECK (
     auth.jwt() ->> 'role' = 'ADMIN' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 CREATE POLICY "Admins can update placement registrations" ON placement_registrations
   FOR UPDATE USING (
     auth.jwt() ->> 'role' = 'ADMIN' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 CREATE POLICY "Admins can delete placement registrations" ON placement_registrations
   FOR DELETE USING (
     auth.jwt() ->> 'role' = 'ADMIN' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 -- Update placement_upload_logs RLS policies
@@ -40,11 +40,11 @@ DROP POLICY IF EXISTS "Admins can insert upload logs" ON placement_upload_logs;
 CREATE POLICY "Admins can view all upload logs" ON placement_upload_logs
   FOR SELECT USING (
     auth.jwt() ->> 'role' = 'ADMIN' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );
 
 CREATE POLICY "Admins can insert upload logs" ON placement_upload_logs
   FOR INSERT WITH CHECK (
     auth.jwt() ->> 'role' = 'ADMIN' OR
-    auth.jwt() ->> 'email' = 'muazshaikh7861@gmail.com'
+    auth.jwt() ->> 'email' = 'admin@example.com'
   );

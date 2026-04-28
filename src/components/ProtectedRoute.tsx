@@ -57,7 +57,7 @@ const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) => {
   }
 
   // For TPO admin, always allow access regardless of role state
-  const isTPOAdmin = user?.email === 'muazshaikh7861@gmail.com';
+  const isTPOAdmin = user?.email === 'ADMIN_EMAIL_PLACEHOLDER';
   
   if (isTPOAdmin) {
     console.log('ProtectedRoute: TPO admin access granted');

@@ -306,7 +306,7 @@ class AdminService {
       console.log('Validating admin access for:', userEmail);
       
       // Special case for TPO admin
-      if (userEmail === 'muazshaikh7861@gmail.com') {
+      if (userEmail === 'ADMIN_EMAIL_PLACEHOLDER') {
         console.log('TPO admin access granted via email');
         return true;
       }
