@@ -1,0 +1,43 @@
+project_id = "eqydeitsqzvpuucbfsyu"
+
+[functions.resume-chat]
+verify_jwt = false
+
+[functions.resume-analyze]
+verify_jwt = false
+
+[functions.skill-prediction]
+verify_jwt = false
+
+[functions.linkedin-analyze]
+verify_jwt = false
+
+[functions.generate-assessment]
+verify_jwt = false
+
+[functions.verify-assessment]
+verify_jwt = false
+
+[functions.generate-learning-path]
+verify_jwt = false
+
+[functions.send-placement-emails]
+verify_jwt = false
+
+[functions.send-email-gmail-smtp]
+verify_jwt = false
+
+[functions.test-gmail-smtp]
+verify_jwt = false
+
+[functions.send-email-real]
+verify_jwt = false
+
+[functions.send-email-final]
+verify_jwt = false
+
+[functions.send-email-real-smtp]
+verify_jwt = false
+
+[functions.send-email-working]
+verify_jwt = false

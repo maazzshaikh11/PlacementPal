@@ -1,0 +1,23 @@
+{
+  "skillGaps": [
+    {"skill": "arrays", "gapType": "Conceptual", "priority": "High"},
+    {"skill": "algorithms", "gapType": "Practical", "priority": "Medium"}
+  ],
+  "track": "Programming & DSA",
+  "courses": [
+    {
+      "id": "550e8400-0001-5678-9012-abcdef123456",
+      "title": "Array Data Structure Tutorial",
+      "platform": "freeCodeCamp",
+      "skill_covered": "Arrays, JavaScript",
+      "track": "Programming & DSA"
+    },
+    {
+      "id": "550e8400-0003-5678-9012-def123456789",
+      "title": "Two Pointer Technique",
+      "platform": "GeeksforGeeks",
+      "skill_covered": "Arrays, Two Pointers",
+      "track": "Programming & DSA"
+    }
+  ]
+}

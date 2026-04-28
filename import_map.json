@@ -1,0 +1,10 @@
+{
+  "imports": {
+    "@/": "./src/",
+    "std/": "https://deno.land/std@0.208.0/",
+    "https://esm.sh/@supabase/supabase-js@2": "./supabase/"
+  },
+  "scopes": {
+    "https://esm.sh/@supabase/supabase-js@2/": "supabase"
+  }
+}
