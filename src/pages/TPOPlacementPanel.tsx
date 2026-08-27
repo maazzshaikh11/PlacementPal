@@ -58,7 +58,7 @@ const TPOPlacementPanel = () => {
       }
 
       // Allow TPO admin or any TPO role
-      const isTPOAdmin = user.email === 'ADMIN_EMAIL_PLACEHOLDER';
+      const isTPOAdmin = user.email === 'muazshaikh7861@gmail.com';
       
       if (!isTPOAdmin) {
         toast({

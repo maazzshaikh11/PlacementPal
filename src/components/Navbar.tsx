@@ -2,7 +2,8 @@ import { useAuth } from '@/lib/authContext';
 import { CyberButton } from './ui/CyberButton';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { LogOut, Home, ClipboardCheck, LayoutDashboard, Shield, Brain, MessageSquare, FileText, GraduationCap, Users, Database, User } from 'lucide-react';
+import { LogOut, Home, ClipboardCheck, LayoutDashboard, Shield, MessageSquare, FileText, GraduationCap, Users, Database, User } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const Navbar = () => {
   const { isLoggedIn, role, username, logout, user, fullName, avatarUrl, refreshProfile } = useAuth();
@@ -45,12 +46,13 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link to={isLoggedIn ? (effectiveRole === 'tpo' ? '/tpo-dashboard' : '/student-home') : '/'} className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-primary/20 border border-primary/50 flex items-center justify-center glow-primary">
-              <Brain className="w-5 h-5 text-primary" />
-            </div>
-            <span className="font-display font-bold text-xl text-glow">
-              PlacementPal
-            </span>
+            <BrandLogo
+              size="sm"
+              showText
+              compact={false}
+              imageClassName="rounded-md border border-primary/30 bg-background/50 p-0.5"
+              textClassName="text-xl"
+            />
           </Link>
 
           {/* Navigation Links */}

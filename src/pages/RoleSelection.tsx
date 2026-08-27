@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import { CyberCard } from '@/components/ui/CyberCard';
 import { CyberButton } from '@/components/ui/CyberButton';
-import { Brain, Users, Shield, ArrowRight, GraduationCap, Check, Sparkles, Zap } from 'lucide-react';
+import { Users, Shield, ArrowRight, GraduationCap, Check, Sparkles, Zap } from 'lucide-react';
 import CursorGlow from '@/components/CursorGlow';
+import BrandLogo from '@/components/BrandLogo';
 
 const RoleSelection = () => {
   const navigate = useNavigate();
@@ -63,17 +64,20 @@ const RoleSelection = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="text-center mb-16 space-y-4"
         >
-          <div className="flex items-center gap-4 mb-6 justify-center">
-            <motion.div 
-              animate={{ rotate: [0, 10, -10, 0] }}
+          <div className="flex items-center justify-center mb-6">
+            <motion.div
+              animate={{ rotate: [0, 3, -3, 0] }}
               transition={{ repeat: Infinity, duration: 4 }}
-              className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/40 flex items-center justify-center shadow-[0_0_30px_rgba(34,211,238,0.2)]"
             >
-              <Brain className="w-8 h-8 text-primary" />
+              <BrandLogo
+                size="lg"
+                showText
+                compact={false}
+                className="gap-4"
+                imageClassName="rounded-[1rem] shadow-[0_0_30px_rgba(34,211,238,0.18)]"
+                textClassName="text-5xl tracking-tighter text-white"
+              />
             </motion.div>
-            <h1 className="text-5xl font-bold tracking-tighter text-white">
-              Placement<span className="text-primary">Pal</span>
-            </h1>
           </div>
           <h2 className="text-2xl font-medium text-slate-200">
             Welcome to the future of career growth

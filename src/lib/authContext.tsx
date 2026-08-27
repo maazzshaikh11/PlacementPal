@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const [profile, setProfile] = useState<StudentProfile | null>(null);
 
-  const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'ADMIN_EMAIL_PLACEHOLDER';
+  const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'muazshaikh7861@gmail.com';
 
   const fetchRole = async (userId: string, userEmail?: string): Promise<UserRole> => {
     // Special case for TPO admin - check multiple ways

@@ -8,6 +8,7 @@ import { Shield, Zap, Mail, Lock, AlertCircle, ArrowLeft } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import CursorGlow from '@/components/CursorGlow';
 import { useToast } from '@/hooks/use-toast';
+import BrandLogo from '@/components/BrandLogo';
 
 const TPOAdminLogin = () => {
   const [email, setEmail] = useState('');
@@ -44,7 +45,7 @@ const TPOAdminLogin = () => {
       // Get current user
       const { data: { user } } = await supabase.auth.getUser();
       
-      if (user && email === 'ADMIN_EMAIL_PLACEHOLDER') {
+      if (user && email === 'muazshaikh7861@gmail.com') {
         console.log('TPO admin user logged in:', user.id, user.email);
         
         // Check if user has TPO role, if not assign it
@@ -148,13 +149,15 @@ const TPOAdminLogin = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <div className="flex items-center gap-3 mb-4 justify-center">
-            <div className="w-12 h-12 rounded-lg bg-accent/20 border border-accent/50 flex items-center justify-center glow-accent">
-              <Shield className="w-6 h-6 text-accent" />
-            </div>
-            <h1 className="font-display text-3xl font-bold text-glow-accent">
-              TPO Admin Portal
-            </h1>
+          <div className="flex items-center justify-center mb-4">
+            <BrandLogo
+              size="lg"
+              showText
+              compact={false}
+              className="gap-4"
+              imageClassName="rounded-2xl border border-accent/30 bg-background/40 p-1 shadow-[0_0_30px_rgba(255,100,255,0.16)]"
+              textClassName="text-3xl text-glow-accent"
+            />
           </div>
           <p className="text-muted-foreground">
             Secure access for Training & Placement Officers

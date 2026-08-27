@@ -4,9 +4,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { CyberButton } from '@/components/ui/CyberButton';
 import { CyberCard } from '@/components/ui/CyberCard';
 import { motion } from 'framer-motion';
-import { Brain, Terminal, Zap, Mail, Lock, User, AlertCircle, CheckCircle } from 'lucide-react';
+import { Terminal, Zap, Mail, Lock, User, AlertCircle, CheckCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import CursorGlow from '@/components/CursorGlow';
+import BrandLogo from '@/components/BrandLogo';
 
 const ALLOWED_DOMAIN = 'apsit.edu.in';
 
@@ -102,14 +103,16 @@ const Register = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-16 h-16 rounded-xl bg-primary/20 border border-primary/50 flex items-center justify-center glow-primary">
-              <Brain className="w-8 h-8 text-primary" />
-            </div>
+          <div className="flex items-center justify-center mb-6">
+            <BrandLogo
+              size="lg"
+              showText
+              compact={false}
+              className="gap-4"
+              imageClassName="rounded-2xl border border-primary/30 bg-background/40 p-1 shadow-[0_0_30px_rgba(34,211,238,0.18)]"
+              textClassName="text-5xl md:text-6xl text-glow"
+            />
           </div>
-          <h1 className="font-display text-5xl md:text-6xl font-bold text-glow mb-3">
-            PlacementPal
-          </h1>
           <p className="text-lg text-muted-foreground max-w-md mx-auto">
             Create your APSIT student account
           </p>

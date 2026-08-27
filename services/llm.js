@@ -61,7 +61,7 @@ async function callWithRetry(apiKey, systemPrompt, userPrompt, jsonMode, retries
     messages.push({ role: "user", content: userPrompt });
 
     const payload = {
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-20b",
       messages,
       temperature: 0.5,
       max_tokens: 4096

@@ -44,7 +44,7 @@ serve(async (req) => {
       }
 
       const userEmail = user.email
-      if (userEmail !== 'ADMIN_EMAIL_PLACEHOLDER') {
+      if (userEmail !== 'muazshaikh7861@gmail.com') {
         return new Response(
           JSON.stringify({ error: 'Admin access required' }),
           { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }

@@ -39,7 +39,7 @@ app.post("/chat", async (req, res) => {
 
     const userPrompt = `${history ? `RELEVANT HISTORY:\n${history}\n` : ''}USER QUESTION: ${message}`;
 
-    console.log("🤖 AI Career Assistant: Using Fast Groq API (llama-3.3-70b)...");
+    console.log("🤖 AI Career Assistant: Using API (openai/gpt-oss-20b)...");
     const response = await callGroqResumeAPI(systemPrompt, userPrompt);
     
     // Returning { reply: response } to match the ResumeAnalysis/useResumeChat frontend expectation

@@ -1,0 +1,16 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Pathfinder Pal icon mark</title>
+  <desc>A winding dotted path leading to a compass needle on dark rounded square, cyan and coral</desc>
+
+  <rect x="10" y="10" width="180" height="180" rx="36" fill="#0a1416" stroke="#173135" stroke-width="2"/>
+
+  <path d="M52 152 C 72 152, 72 126, 94 126 C 116 126, 116 100, 94 100 C 72 100, 72 74, 94 74 C 110 74, 116 64, 128 58"
+        fill="none" stroke="#22d3ee" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16"/>
+
+  <circle cx="52" cy="152" r="8" fill="#22d3ee"/>
+
+  <g transform="translate(128,58)">
+    <circle cx="0" cy="0" r="26" fill="#0a1416" stroke="#22d3ee" stroke-width="5"/>
+    <polygon points="0,-17 6,0 0,17 -6,0" fill="#f2613f"/>
+  </g>
+</svg>
