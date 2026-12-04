@@ -29,7 +29,7 @@ serve(async (req) => {
       const fallbackResults = questions.map((q: any, i: number) => {
         const userAnswer = userAnswers[i];
         let isCorrect = false;
-        let correctAnswer = q.correctAnswer;
+        const correctAnswer = q.correctAnswer;
         
         if (q.type === 'mcq') {
           isCorrect = userAnswer === q.correctAnswer;

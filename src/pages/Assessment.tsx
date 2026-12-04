@@ -1,3 +1,5 @@
+import { answerLabel } from '@/lib/assessmentOptions';
+import { apiFetch } from '@/lib/api';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth, AIPrediction, EnhancedStudentResult } from '@/lib/authContext';
@@ -154,7 +156,7 @@ const AssessmentContent = () => {
   
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [codingAnswer, setCodingAnswer] = useState('');
   const [showResults, setShowResults] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -193,7 +195,7 @@ const AssessmentContent = () => {
       console.log(`   Level: ${level}`);
       console.log(`   Weak Topics: ${weakTopics.length > 0 ? weakTopics.join(", ") : "none"}`);
       
-      const response = await fetch('http://localhost:3005/assessment/generate', {
+      const response = await apiFetch('/assessment/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
@@ -272,7 +274,7 @@ const AssessmentContent = () => {
         answer: a.answer
       }));
       
-      const verifyResponse = await fetch('http://localhost:3005/assessment/verify', {
+      const verifyResponse = await apiFetch('/assessment/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -288,6 +290,7 @@ const AssessmentContent = () => {
 
       let correctCount: number;
       let gaps: string[];
+      let correctTopics: string[] = [];
       let verifiedAnswers = finalAnswers;
 
       if (verifyData?.success && verifyData?.results) {
@@ -295,7 +298,7 @@ const AssessmentContent = () => {
         const verifiedResults = verifyData.results;
         correctCount = verifyData.correctCount;
         gaps = verifyData.gaps;
-        const correctTopics = verifyData.correctTopics;
+        correctTopics = verifyData.correctTopics || [];
 
         // Update answers with AI verification
         verifiedAnswers = finalAnswers.map((a, i) => ({
@@ -327,7 +330,7 @@ const AssessmentContent = () => {
         setAnswers(verifiedAnswers);
         correctCount = verifiedAnswers.filter(a => a.isCorrect).length;
         gaps = verifiedAnswers.filter(a => !a.isCorrect).map(a => a.topic);
-        const correctTopics = verifiedAnswers.filter(a => a.isCorrect).map(a => a.topic);
+        correctTopics = verifiedAnswers.filter(a => a.isCorrect).map(a => a.topic);
       }
 
       const questionResponses = verifiedAnswers.map(a => ({
@@ -381,8 +384,8 @@ const AssessmentContent = () => {
       let prediction: AIPrediction | null = null;
       
       try {
-        const predictionResponse = await fetch(
-          `http://localhost:3005/assessment/predict`,
+        const predictionResponse = await apiFetch(
+          `/assessment/predict`,
           {
             method: 'POST',
             headers: {
@@ -946,20 +949,8 @@ const AssessmentContent = () => {
                 const q = questions[index];
                 if (!q) return null;
 
-                let correctAnswerText = '';
-                if (q.type === 'mcq' && q.options) {
-                  const correctIdx = typeof q.correctAnswer === 'number' ? q.correctAnswer : parseInt(String(q.correctAnswer));
-                  correctAnswerText = q.options[correctIdx] || String(q.correctAnswer);
-                } else {
-                  correctAnswerText = String(q.correctAnswer);
-                }
-
-                let userAnswerText = '';
-                if (q.type === 'mcq' && q.options && typeof answer.answer === 'number') {
-                  userAnswerText = q.options[answer.answer] || String(answer.answer);
-                } else {
-                  userAnswerText = String(answer.answer);
-                }
+                const correctAnswerText = answerLabel(q.correctAnswer, q.options);
+                const userAnswerText = answerLabel(answer.answer, q.options);
 
                 return (
                   <motion.div
@@ -1184,8 +1175,8 @@ const AssessmentContent = () => {
                   <div className="space-y-3 mb-8">
                     {question.options.map((option, index) => {
                       // Handle both object format { key, text } and string format
-                      const optionKey = option.key || String.fromCharCode(65 + index);
-                      const optionText = option.text || option;
+                      const optionKey = typeof option === 'string' ? String.fromCharCode(65 + index) : option.key;
+                      const optionText = typeof option === 'string' ? option : option.text;
                       
                       return (
                         <motion.button

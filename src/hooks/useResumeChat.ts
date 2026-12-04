@@ -1,3 +1,4 @@
+import { apiFetch } from '@/lib/api';
 import { useState, useCallback } from 'react';
 import { ResumeAnalysis } from '@/lib/resumeScoring';
 
@@ -11,7 +12,7 @@ interface ChatMessage {
   content: string;
 }
 
-const CHAT_URL = 'http://localhost:3005/chat';
+const CHAT_URL = '/chat';
 
 interface UseResumeChatProps {
   resumeAnalysis: ResumeAnalysis | null;
@@ -75,7 +76,7 @@ Feel free to ask me anything about your resume, skill gaps, or how to improve yo
       // Format history simply for the small model
       const historySummary = messages.slice(-4).map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.content}`).join("\n");
 
-      const response = await fetch(CHAT_URL, {
+      const response = await apiFetch(CHAT_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

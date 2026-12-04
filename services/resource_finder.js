@@ -1,5 +1,6 @@
 import { callEvaluationAPI, safeParse } from './llm.js';
 import { supabase } from '../supabase_client.js';
+import { findTopic } from './resourceService.js';
 import axios from 'axios';
 import dotenv from 'dotenv';
 dotenv.config();
@@ -39,6 +40,31 @@ const CURATED_RESOURCES = {
  */
 function normalizeTopic(topic) {
   return topic ? topic.toLowerCase().trim() : "";
+}
+
+export async function getRoadmapResources(topics) {
+  const names = [...new Set(topics.filter(topic => typeof topic === 'string' && topic.trim()))];
+  if (names.length === 0) return {};
+
+  const { data } = await supabase.from('resource_cache')
+    .select('topic, resources')
+    .in('topic', [...new Set(names.map(normalizeTopic))])
+    .eq('user_level', 'Beginner')
+    .abortSignal(AbortSignal.timeout(3500));
+  const cached = new Map((data || []).map(row => [row.topic, row.resources]));
+
+  return Object.fromEntries(names.map(name => {
+    const key = normalizeTopic(name);
+    const topic = findTopic(name);
+    const bundled = [
+      ...(topic?.videos || []).map(resource => ({ ...resource, type: 'video' })),
+      ...(topic?.articles || []).map(resource => ({ ...resource, type: 'article' })),
+      ...(topic?.problems || []).map(resource => ({ ...resource, type: 'practice' })),
+    ];
+    const discovered = cached.get(key);
+    const curated = [...(CURATED_RESOURCES[key] || []), ...bundled];
+    return [name, mergeAndPrioritize(curated, Array.isArray(discovered) ? discovered : [])];
+  }));
 }
 
 /**

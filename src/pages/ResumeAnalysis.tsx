@@ -19,10 +19,10 @@ import { useResumeChat } from '@/hooks/useResumeChat';
 import ReactMarkdown from 'react-markdown';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import * as pdfjsLib from 'pdfjs-dist';
+import * as pdfjsLib from 'pdfjs-dist/legacy/build/pdf.mjs';
+import pdfWorkerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 
-// Configure PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Domain = 'Programming & DSA' | 'Data Science & ML' | 'Database Management & SQL' | 'Backend / Web Dev';
@@ -286,7 +286,10 @@ const ResumeAnalysisPage = () => {
     try {
       // Extract text from PDF locally
       const arrayBuffer = await resumeFile.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({data: arrayBuffer}).promise;
+      const pdf = await pdfjsLib.getDocument({
+        data: arrayBuffer,
+        enableXfa: false,
+      }).promise;
       
       let fullText = '';
       
@@ -300,8 +303,6 @@ const ResumeAnalysisPage = () => {
         fullText += pageText + '\n';
       }
       
-      console.log('Extracted PDF text:', fullText);
-
       // Send extracted text to new NLP backend
       const { data, error: invokeError } = await supabase.functions.invoke('resume-analyze', {
         body: {
@@ -316,10 +317,6 @@ const ResumeAnalysisPage = () => {
         throw new Error(data?.error || 'Analysis failed');
       }
 
-      console.log('Raw analysis data from backend:', data);
-      console.log('Analysis object type:', typeof data.analysis);
-      console.log('Analysis object:', data.analysis);
-
       const a = data.analysis;
       // Normalise to the shape chat hook expects
       const normalized: DomainResumeAnalysis = {
@@ -331,7 +328,6 @@ const ResumeAnalysisPage = () => {
         consistencyScore: a.resumeStructureScore,
       };
 
-      console.log('Normalized analysis:', normalized);
 
       setResumeAnalysis(normalized);
       initializeChat(normalized as any, resumeFile.name);

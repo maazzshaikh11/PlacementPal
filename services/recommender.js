@@ -40,6 +40,30 @@ Return ONLY this JSON schema:
   "overallAdvice": "string"
 }`;
 
-  const content = await callNvidiaAPI(systemPrompt, userPrompt, true);
-  return safeParse(content);
+  const topics = [...new Set([...(classification.weak || []), ...(classification.unknown || [])])];
+  if (topics.length === 0) return { weeklyPlan: [] };
+
+  try {
+    const content = await callNvidiaAPI(systemPrompt, userPrompt, true);
+    const result = safeParse(content);
+    if (Array.isArray(result?.weeklyPlan) && result.weeklyPlan.some(week => week?.topics?.length)) {
+      return result;
+    }
+  } catch (error) {
+    console.warn('Adaptive roadmap provider failed:', error.message);
+  }
+
+  const topicsPerWeek = Math.max(5, Math.ceil(topics.length / 8));
+  const weeklyPlan = [];
+  for (let start = 0; start < topics.length; start += topicsPerWeek) {
+    const weekTopics = topics.slice(start, start + topicsPerWeek);
+    weeklyPlan.push({
+      week: weeklyPlan.length + 1,
+      title: weekTopics[0],
+      focus: weekTopics.join(', '),
+      tasks: weekTopics.map(topic => `Study and practise ${topic}`),
+      topics: weekTopics,
+    });
+  }
+  return { weeklyPlan };
 }

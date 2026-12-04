@@ -1,4 +1,5 @@
 import express from "express";
+import { requireAuth, requireTpo, requireOwnProgress } from "./services/auth.js";
 import cors from "cors";
 import dotenv from "dotenv";
 
@@ -9,7 +10,7 @@ import { generateAssessment } from "./services/generator.js";
 import { verifyResponses } from "./services/evaluator.js";
 import { analyzeReadiness } from "./services/analyzer.js";
 import { getRecommendations } from "./services/recommender.js";
-import { findResources } from "./services/resource_finder.js";
+import { getRoadmapResources } from "./services/resource_finder.js";
 import { loadResources, generateRoadmap, findTopic } from "./services/resourceService.js";
 import nodemailer from "nodemailer";
 import { supabaseAdmin } from "./supabase_client.js";
@@ -17,8 +18,14 @@ import { supabaseAdmin } from "./supabase_client.js";
 dotenv.config();
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:8080,http://localhost:5173').split(',').map(url => url.trim());
+app.use(cors({ origin: allowedOrigins }));
+app.use(express.json({ limit: '1mb' }));
+app.get('/health', (_req, res) => {
+  res.status(resourcesLoaded ? 200 : 503).json({ status: resourcesLoaded ? 'ok' : 'starting', resourcesLoaded });
+});
+app.use(requireAuth(supabaseAdmin));
+app.use('/api/admin', requireTpo(supabaseAdmin));
 
 // 1. Chat Endpoint - AI Career Assistant (Using Fast Groq API)
 app.post("/chat", async (req, res) => {
@@ -125,7 +132,7 @@ app.post("/assessment/predict", async (req, res) => {
 
     console.log(`📊 Analyzing adaptive readiness for ${track}...`);
     // 1. Classify Topics
-    const prediction = await analyzeReadiness(track, correctAnswers, totalQuestions, gaps, resumeScore, correctTopics);
+    const prediction = await analyzeReadiness(track, correctAnswers, totalQuestions, gaps, resumeScore, correctTopics, req.user.id);
 
     // 2. Generate Roadmap based on classification
     const recommendations = await getRecommendations(track, prediction.level, prediction.topicClassification);
@@ -140,26 +147,12 @@ app.post("/assessment/predict", async (req, res) => {
       prediction.estimatedReadinessWeeks = prediction.weeklyPlan.length;
     }
 
-    // 3. Dynamic Resource Discovery
-    const discoveryResources = {};
     const allTopics = [
+      ...prediction.topicClassification.weak,
       ...prediction.skillGaps.map(g => g.skill),
       ...(prediction.weeklyPlan || []).flatMap(w => w.topics || [])
     ];
-
-    console.log(`🔍 [Predict] Discovering resources for ${allTopics.length} topics:`, allTopics);
-
-    // Sequential discovery with small delay to respect rate limits
-    const uniqueTopics = [...new Set(allTopics)];
-    for (const topic of uniqueTopics) {
-      discoveryResources[topic] = await findResources(topic);
-      console.log(`   📚 Topic "${topic}": ${discoveryResources[topic]?.length || 0} resources found`);
-      // Small 1s delay between topics to avoid burst limits
-      await new Promise(resolve => setTimeout(resolve, 1000));
-    }
-
-    prediction.discoveryResources = discoveryResources;
-    console.log(`✅ [Predict] Total discovery resources:`, Object.entries(discoveryResources).map(([k, v]) => `${k}:${v.length}`).join(', '));
+    prediction.discoveryResources = await getRoadmapResources(allTopics);
 
     res.json({ success: true, prediction });
   } catch (error) {
@@ -167,7 +160,7 @@ app.post("/assessment/predict", async (req, res) => {
     res.status(500).json({ success: false, error: error.message });
   }
 });
-// 5. Admin Email Routes (Direct Gmail SMTP Implementation)
+// 5. Admin Email Routes
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
@@ -175,6 +168,27 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS
   }
 });
+
+async function sendPlacementMail({ to, subject, html }) {
+  const { SMTP_RELAY_URL, SMTP_RELAY_TOKEN, EMAIL_USER } = process.env;
+  if (!SMTP_RELAY_URL && !SMTP_RELAY_TOKEN) {
+    await transporter.sendMail({ from: `"Placement Team" <${EMAIL_USER}>`, to, subject, html });
+    return;
+  }
+  if (!SMTP_RELAY_URL || !SMTP_RELAY_TOKEN || new URL(SMTP_RELAY_URL).protocol !== 'https:') {
+    throw new Error('Configure the HTTPS SMTP relay URL and token');
+  }
+
+  const response = await fetch(SMTP_RELAY_URL, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${SMTP_RELAY_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ to, subject, html }),
+    signal: AbortSignal.timeout(25000),
+  });
+  if (response.status !== 204) {
+    throw new Error(`SMTP relay returned HTTP ${response.status}`);
+  }
+}
 
 app.post("/api/admin/send-registration-emails", async (req, res) => {
   try {
@@ -214,8 +228,7 @@ app.post("/api/admin/send-registration-emails", async (req, res) => {
 
     for (const student of students) {
       try {
-        await transporter.sendMail({
-          from: `"Placement Team" <${process.env.EMAIL_USER}>`,
+        await sendPlacementMail({
           to: student.email,
           subject: '🎓 Placement Registration Confirmation - APSIT',
           html: `
@@ -302,8 +315,7 @@ app.post("/api/admin/send-shortlist-emails", async (req, res) => {
 
     for (const student of students) {
       try {
-        await transporter.sendMail({
-          from: `"Placement Team" <${process.env.EMAIL_USER}>`,
+        await sendPlacementMail({
           to: student.email,
           subject: '🎉 Congratulations! You Have Been Shortlisted - APSIT',
           html: `
@@ -458,7 +470,7 @@ app.post("/api/roadmap", async (req, res) => {
 });
 
 // POST /api/progress/complete - Mark topic as complete or incomplete
-app.post("/api/progress/complete", async (req, res) => {
+app.post("/api/progress/complete", requireOwnProgress, async (req, res) => {
   try {
     const { userId, topic, completed = true } = req.body;
 
@@ -494,7 +506,7 @@ app.post("/api/progress/complete", async (req, res) => {
 });
 
 // GET /api/progress/:userId - Get completed topics
-app.get("/api/progress/:userId", async (req, res) => {
+app.get("/api/progress/:userId", requireOwnProgress, async (req, res) => {
   try {
     const { userId } = req.params;
 
@@ -504,7 +516,7 @@ app.get("/api/progress/:userId", async (req, res) => {
 
     const { data, error } = await supabaseAdmin
       .from('user_topic_progress')
-      .select('topic, completed_at')
+      .select('topic')
       .eq('user_id', userId)
       .eq('completed', true);
 

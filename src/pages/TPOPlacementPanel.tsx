@@ -1,3 +1,4 @@
+import { apiFetch } from '@/lib/api';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/authContext';
@@ -511,7 +512,7 @@ const TPOPlacementPanel = () => {
   const sendShortlistEmail = async (email: string) => {
     try {
       // Use our reliable local backend instead of edge function
-      const response = await fetch('http://localhost:3005/api/admin/send-shortlist-emails', {
+      const response = await apiFetch('/api/admin/send-shortlist-emails', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }) // Pass specific email to only send to this student
@@ -530,7 +531,7 @@ const TPOPlacementPanel = () => {
 
   const sendRegistrationEmail = async (email: string) => {
     try {
-      const response = await fetch('http://localhost:3005/api/admin/send-registration-emails', {
+      const response = await apiFetch('/api/admin/send-registration-emails', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -551,10 +552,10 @@ const TPOPlacementPanel = () => {
     setIsSendingEmails(true);
     try {
       const endpoint = type === 'registration' 
-        ? 'http://localhost:3005/api/admin/send-registration-emails'
-        : 'http://localhost:3005/api/admin/send-shortlist-emails';
+        ? '/api/admin/send-registration-emails'
+        : '/api/admin/send-shortlist-emails';
       
-      const response = await fetch(endpoint, {
+      const response = await apiFetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

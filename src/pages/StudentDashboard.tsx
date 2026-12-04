@@ -1,3 +1,4 @@
+import { apiFetch } from '@/lib/api';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth, AIPrediction } from '@/lib/authContext';
@@ -110,7 +111,7 @@ const StudentDashboard = () => {
 
   const fetchCompletedCount = async (userId: string) => {
     try {
-      const res = await fetch(`http://localhost:3005/api/progress/${userId}`);
+      const res = await apiFetch(`/api/progress/${userId}`);
       const data = await res.json();
       if (data.success) {
         setCompletedTopicsCount((data.completedTopics || []).length);

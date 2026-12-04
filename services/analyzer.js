@@ -1,7 +1,7 @@
 import { callEvaluationAPI, safeParse } from './llm.js';
 import { getAllTopics } from './syllabus.js';
 import { spawn } from 'child_process';
-import { supabase } from '../supabase_client.js';
+import { supabaseAdmin } from '../supabase_client.js';
 import { z } from 'zod';
 import fs from 'fs';
 import path from 'path';
@@ -142,7 +142,7 @@ export async function analyzeReadiness(track, correctAnswers, totalQuestions, ga
   let avgDifficultyValue = 2.0;
 
   try {
-    const { data: pastLogs, error: logError } = await supabase
+    const { data: pastLogs, error: logError } = await supabaseAdmin
       .from('prediction_logs')
       .select('id')
       .eq('user_id', userId)
@@ -185,7 +185,7 @@ export async function analyzeReadiness(track, correctAnswers, totalQuestions, ga
   // 2. Log Prediction to Supabase if possible
   const levelToInt = { "Beginner": 0, "Intermediate": 1, "Ready": 2 };
   try {
-    const { error } = await supabase.from('prediction_logs').insert({
+    const { error } = await supabaseAdmin.from('prediction_logs').insert({
       user_id: userId,
       track,
       // All training features (must match feature_order.json)

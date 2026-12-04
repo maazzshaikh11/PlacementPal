@@ -1,9 +1,10 @@
+import { apiFetch } from '@/lib/api';
 // Frontend Integration Examples
 
 // 1. FETCH RESOURCES FOR A TOPIC
 export async function fetchTopicResources(topic) {
   try {
-    const response = await fetch(`/api/resources/${encodeURIComponent(topic)}`);
+    const response = await apiFetch(`/api/resources/${encodeURIComponent(topic)}`);
     if (!response.ok) throw new Error('Not found');
     return await response.json();
   } catch (error) {
@@ -15,7 +16,7 @@ export async function fetchTopicResources(topic) {
 // 2. FETCH ROADMAP FOR USER
 export async function fetchUserRoadmap(userId) {
   try {
-    const response = await fetch(`/api/roadmap/${userId}`);
+    const response = await apiFetch(`/api/roadmap/${userId}`);
     return await response.json();
   } catch (error) {
     console.error('Error fetching roadmap:', error);
@@ -26,7 +27,7 @@ export async function fetchUserRoadmap(userId) {
 // 3. GENERATE CUSTOM ROADMAP FROM WEAK TOPICS
 export async function generateCustomRoadmap(userId, weakTopics) {
   try {
-    const response = await fetch('/api/roadmap', {
+    const response = await apiFetch('/api/roadmap', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ userId, weakTopics })
@@ -41,7 +42,7 @@ export async function generateCustomRoadmap(userId, weakTopics) {
 // 4. FETCH ALL TOPICS IN DOMAIN
 export async function fetchDomainTopics(domain) {
   try {
-    const response = await fetch(`/api/resources/domain/${encodeURIComponent(domain)}`);
+    const response = await apiFetch(`/api/resources/domain/${encodeURIComponent(domain)}`);
     return await response.json();
   } catch (error) {
     console.error('Error fetching domain topics:', error);
@@ -52,7 +53,7 @@ export async function fetchDomainTopics(domain) {
 // 5. FETCH TOPICS FOR WEEK
 export async function fetchWeekTopics(domain, week) {
   try {
-    const response = await fetch(
+    const response = await apiFetch(
       `/api/resources/domain/${encodeURIComponent(domain)}/week/${week}`
     );
     return await response.json();

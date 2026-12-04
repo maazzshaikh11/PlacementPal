@@ -69,7 +69,7 @@ def predict():
         feature_importance = []
         for i, feat in enumerate(feature_order):
             # Key in get_score is 'f0', 'f1', etc. based on index
-            score = importance.get(f'f{i}', 0)
+            score = importance.get(feat, importance.get(f'f{i}', 0))
             feature_importance.append({
                 "feature": feat,
                 "importance": float(score),

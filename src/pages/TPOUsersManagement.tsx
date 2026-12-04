@@ -175,7 +175,7 @@ const TPOUsersManagement = () => {
             { label: 'Total Users', value: users.length, icon: Users, color: 'primary' },
             { label: 'Students', value: studentCount, icon: GraduationCap, color: 'accent' },
             { label: 'TPO Admins', value: tpoCount, icon: Shield, color: 'secondary' },
-            { label: 'Confirmed', value: users.filter(u => u.email_confirmed).length, icon: CheckCircle, color: 'success' },
+            { label: 'Confirmed', value: users.filter(u => u.email_confirmed_at).length, icon: CheckCircle, color: 'success' },
           ].map((stat, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>
               <CyberCard className="text-center py-4">
@@ -309,7 +309,7 @@ const TPOUsersManagement = () => {
 
                           {/* Email confirmed */}
                           <td className="py-3 px-3">
-                            {u.email_confirmed ? (
+                            {u.email_confirmed_at ? (
                               <span className="inline-flex items-center gap-1 text-xs text-success">
                                 <CheckCircle className="w-3 h-3" />
                                 Verified

@@ -313,14 +313,14 @@ class AdminService {
       
       // Check role in database
       const { data, error } = await supabase
-        .rpc('get_user_role', { _user_id: userId });
+        .rpc('has_role', { _user_id: userId, _role: 'tpo' });
 
       if (error) {
         console.error('Role validation failed:', error);
         return false;
       }
       
-      const isAdmin = data === 'tpo';
+      const isAdmin = data === true;
       console.log('Admin access result:', isAdmin);
       
       return isAdmin;

@@ -1,3 +1,4 @@
+import { apiFetch } from '@/lib/api';
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/authContext';
@@ -603,7 +604,7 @@ const InlineQuiz = ({
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
-        const res = await fetch('http://localhost:3005/assessment/generate', {
+        const res = await apiFetch('/assessment/generate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ 
@@ -634,7 +635,7 @@ const InlineQuiz = ({
         answer: answers[i] || ""
       }));
 
-      const res = await fetch('http://localhost:3005/assessment/verify', {
+      const res = await apiFetch('/assessment/verify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ track, questions, responses })
@@ -898,7 +899,7 @@ const LearningPath = () => {
 
   const loadCompletedTopics = async (userId: string) => {
     try {
-      const res = await fetch(`http://localhost:3005/api/progress/${userId}`);
+      const res = await apiFetch(`/api/progress/${userId}`);
       const data = await res.json();
       if (data.success) {
         setCompletedTopics(data.completedTopics || []);
@@ -921,7 +922,7 @@ const LearningPath = () => {
 
       if (completedTopics.some(t => normalizeTopicName(t) === normalizeTopicName(topicName))) return;
 
-      const res = await fetch('http://localhost:3005/api/progress/complete', {
+      const res = await apiFetch('/api/progress/complete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1071,7 +1072,7 @@ const LearningPath = () => {
         return;
       }
 
-      const res = await fetch('http://localhost:3005/api/roadmap', {
+      const res = await apiFetch('/api/roadmap', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

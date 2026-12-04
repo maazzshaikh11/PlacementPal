@@ -99,7 +99,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     
     try {
       const { data, error } = await supabase
-        .rpc('get_user_role', { _user_id: userId });
+        .rpc('has_role', { _user_id: userId, _role: 'tpo' });
       
       if (error) {
         console.error('Role fetch error:', error);
@@ -110,16 +110,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         return 'student';
       }
       
-      if (!data) {
-        console.log('No role data found for user:', userEmail);
-        // If this is the TPO admin email, return tpo role as fallback
-        if (userEmail === ADMIN_EMAIL) {
-          return 'tpo';
-        }
-        return 'student';
-      }
-      
-      return data as UserRole;
+      return data ? 'tpo' : 'student';
     } catch (error) {
       console.error('Exception in fetchRole:', error);
       // If this is the TPO admin email, return tpo role as fallback

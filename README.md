@@ -425,7 +425,7 @@ pathfinder-pal/
 
 ### Prerequisites
 
-- **Node.js** ≥ 18 and **npm**
+- **Node.js** 22.13 or later and **npm**
 - **Python** ≥ 3.9 (for XGBoost ML model)
 - A **Supabase** project (free tier works)
 - A **Groq** API key (free tier — [console.groq.com](https://console.groq.com))

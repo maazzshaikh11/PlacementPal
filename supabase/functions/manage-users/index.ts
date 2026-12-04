@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const corsHeaders = {
@@ -35,12 +34,12 @@ Deno.serve(async (req: Request) => {
     }
 
     // Check caller is TPO
-    const { data: roleData } = await userClient.rpc('get_user_role', { _user_id: user.id });
+    const { data: hasTpoRole } = await userClient.rpc('has_role', { _user_id: user.id, _role: 'tpo' });
     
     // Special case for TPO admin email
     const isTPOAdmin = user.email === 'muazshaikh7861@gmail.com';
     
-    if (roleData !== 'tpo' && !isTPOAdmin) {
+    if (hasTpoRole !== true && !isTPOAdmin) {
       return new Response(JSON.stringify({ error: 'Forbidden: TPO access only' }), {
         status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 interface CursorGlowProps {
-  color?: 'primary' | 'secondary' | 'tertiary' | 'accent';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'accent' | 'destructive';
   size?: number;
 }
 
@@ -23,6 +23,7 @@ const CursorGlow = ({ color = 'primary', size = 200 }: CursorGlowProps) => {
     secondary: 'bg-secondary/30',
     tertiary: 'bg-tertiary/30',
     accent: 'bg-accent/30',
+    destructive: 'bg-destructive/30',
   };
 
   return (

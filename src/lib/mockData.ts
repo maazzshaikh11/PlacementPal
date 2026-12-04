@@ -21,7 +21,7 @@ export interface Question {
   type: 'mcq' | 'coding';
   question: string;
   code?: string;
-  options?: string[];
+  options?: (string | { key: string; text: string })[];
   correctAnswer: string | number;
   topic: string;
   explanation: string;
